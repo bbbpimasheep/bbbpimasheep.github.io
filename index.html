@@ -1,136 +1,170 @@
-<link href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mingxuan Liu</title>
+  <title>Mingxuan Liu · 刘明轩</title>
+  <meta name="description" content="Mingxuan Liu (刘明轩), master's student in Creative Informatics at the University of Tokyo. Research in cloth simulation, garment reconstruction and computer animation." />
   <link rel="stylesheet" href="stylesheet.css" />
 </head>
 <body>
-  <section class="teaser" aria-label="Mingxuan Liu teaser">
+  <header class="teaser">
     <div class="teaser-overlay">
-      <!-- <p class="teaser-eyebrow">Computer Graphics · Cloth & Thin Shell Simulation</p> -->
-      <div style="display: flex; align-items: baseline;">
-        <h1>Mingxuan Liu</h1>
-        <p
-          style="
-            margin-left: 10px; 
-            font-family: 'Noto Serif SC', serif;
-            font-weight: 700;
-            position: relative;
-            top: -3px; /* 调整这里，负值越大越往上 */
-          "
-        >
-          刘明轩
-        </p>
-      </div>
-      <!-- <h1 style="display: inline;">Mingxuan Liu</h1>
-      <p 
-        style="
-          font-family: 'Noto Serif SC', serif; 
-          font-weight: 700; 
-          display: inline; 
-          margin-left: 10px; 
-          transform: translateY(-10px);">刘明轩</p> -->
-      <!-- <p>Mt. Qilian, Qinghai Province</p> -->
+      <h1>Mingxuan Liu <span lang="zh-Hans">刘明轩</span></h1>
     </div>
-    <div class="teaser-caption" style="font-family: 'Libertinus Sans', Verdana, Helvetica, sans-serif;">
+    <div class="teaser-caption">
       <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 2C8.686 2 6 4.686 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.314-2.686-6-6-6zm0 8.5c-1.38 0-2.5-1.122-2.5-2.5S10.62 5.5 12 5.5s2.5 1.122 2.5 2.5S13.38 10.5 12 10.5z" />
       </svg>
-      Gangca (རྐང་ཚ་རྫོང), Qinghai Province
+      <span>Gangca (<span lang="bo">རྐང་ཚ་རྫོང</span>), Qinghai Province</span>
     </div>
-  </section>
+  </header>
 
   <main class="content-wrapper">
-    <section class="left-column">
-      <!-- <h2 class="name">Mingxuan Liu / 刘明轩</h2> -->
+    <div class="left-column">
       <p>
-        I'm Mingxuan<a style="font-size: 16px;">("shoe-ann")</a> Liu, a junior student in the <a href="https://www.thss.tsinghua.edu.cn/">School of Software</a> at <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a>. 
-        I joined the research group supervised by Prof. Minchen Li and Prof. Tao Du in 2024 and went to Carnegie Mellon University as an intern in June 2025.
+        I’m Mingxuan Liu <small>(“xuan” sounds like “shoe-ann”)</small>, a first-year master’s student in
+        <a href="https://www.i.u-tokyo.ac.jp/edu/course/ci/index_e.shtml">Creative Informatics</a> at the
+        <a href="https://www.u-tokyo.ac.jp/en/">University of Tokyo</a>.
+        I received my bachelor’s degree in Software Engineering from
+        <a href="https://www.tsinghua.edu.cn/">Tsinghua University</a> in June 2026.
       </p>
-      <p>Currently, I'm pursuing a Bachelor's degree in Software Engineering and seeking a Ph.D. position in Computer Graphics.</p>
+      <p>
+        I study how to reconstruct garments from images and simulate how they move.
+        I’m interested in computer animation and in both physics-based and differentiable approaches to simulation and rendering.
+      </p>
+
       <section>
         <h2>Research</h2>
-        <p>
-        My research interests expand from physics-based rendering and simulation to geometric modeling for Computer Aided Design. 
-        I am now working on a project on Finite Element Analysis for thin shell simulation.
-        </p>
         <div class="project-list">
-          <div class="project-item">
-            <div class="project-thumb">
-              <img src="assets/publications/bspline.png" alt="Project 1 Thumbnail">
-            </div>
+          <article class="project-item">
             <div class="project-info">
-              <a href="#" class="papertitle">Penetration-free Elastoplastic Simulation of B-Spline Thin Shells in Arbitrary Shape</a>
-              <div class="authors">
-                <!-- <strong>Mingxuan Liu</strong> -->
-              </div>
-              <!-- <p>
-                Simple path tracing renderer with different kinds of BSDF materials.
-              </p> -->
+              <h3>Penetration-free simulation of elastoplastic shells and cloth</h3>
+              <div class="authors">Research Intern · Carnegie Mellon University, CSD · Jul 2025 – Jun 2026<br>Advised by Minchen Li and Tao Du</div>
+              <p>
+                We used B-spline FEM to simulate free-form shells with cubic bending energy and C<sup>0</sup>/C<sup>1</sup> continuity across patches.
+                We integrated IPC energy directly over the B-spline surfaces to handle contact and self-collision.
+                I independently designed and validated linear continuity constraints for nonconforming surfaces.
+              </p>
+              <p>We plan to submit this work to <em>ACM Transactions on Graphics</em> (TOG) in 2027.</p>
             </div>
-          </div>
+            <div class="project-thumb">
+              <img src="assets/publications/bspline.png" width="1600" height="1284" alt="A thin sheet draped over a curved object in the B-spline simulation" />
+            </div>
+          </article>
 
+          <article class="project-item">
+            <div class="project-info">
+              <h3>Differentiable cloth simulation and sewing pattern reconstruction</h3>
+              <div class="authors">Research Intern · Tsinghua University, IIIS · Jul 2025 – Jun 2026<br>Advised by Tao Du and Minchen Li</div>
+              <p>
+                We used diff-libuipc to reconstruct sewing patterns and garment meshes from images or 3D scans.
+                I reviewed the literature on differentiable cloth simulation and ran experiments to validate the method.
+              </p>
+            </div>
+          </article>
+
+          <article class="project-item">
+            <div class="project-info">
+              <h3>Multi-view reconstruction of clothed humans</h3>
+              <div class="authors">Research Intern · Tsinghua University, IIIS · Oct 2024 – Jun 2025<br>Advised by Tao Du and Minchen Li</div>
+              <p>
+                We reconstructed clothed people from multi-view photos, producing simulation-ready 3D garment meshes
+                with 2DGS textures and no intersections with the body.
+                I implemented and tested 2D/3D Gaussian Splatting and Animatable Gaussians.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
 
       <section>
         <h2>Projects</h2>
         <div class="project-list">
-          <div class="project-item">
-            <div class="project-thumb">
-                <img src="assets/publications/collide.png" alt="Project 1 Thumbnail">
-            </div>
+          <article class="project-item">
             <div class="project-info">
-                <a href="data/Final_Report.pdf" class="papertitle">A Simple Impletation of Discrete Shells with Taichi</a> <a>(Course Final Project)</a>
-                <div class="authors">
-                <strong>Mingxuan Liu, Yuchen Su</strong>
-                </div>
-                <p>
-                  We built a finite element method (FEM)-based solver for simulating the elastic deformation of thin shells with collision detection.
-                  I was responsible for implementing the membrane energy and the core solver.
-                </p>
-                <p>
-                  The project was awarded the "Best Final Project" by Dr. Kui Wu from Tencent.
-                </p>
-            </div>
-          </div>
-          <p style="margin: -20px 0 -20px;">
-            Before participating in research projects, I was self-learning Monte Carlo rendering and BSDF materials by studying <a style="font-size: 16px;" href="https://pbrt.org/">Physically Based Rendering (PBRT)</a>.
-          </p>
-          <div class="project-item">
-            <div class="project-thumb">
-              <img src="assets/publications/cbox_microfacet.png" alt="Project 1 Thumbnail">
-            </div>
-            <div class="project-info">
-              <a href="https://github.com/bbbpimasheep/Simple-RT" class="papertitle">Simple Ray Tracer</a>
-              <div class="authors">
-                <strong>Mingxuan Liu</strong>
-              </div>
+              <h3><a href="data/Final_Report.pdf">Thin-shell FEM solver in Taichi</a></h3>
+              <div class="authors">Mingxuan Liu and Yuchen Su · May – Jun 2025</div>
               <p>
-                A simple path tracing renderer with different kinds of BSDF materials. 
+                We built a solver for elastic deformation and collision detection using Discrete Shells.
+                I implemented and validated the hinge bending energy and several preconditioners.
+                Dr. Kui Wu of Tencent named it Best Final Project in Physics-Based Simulation (course grade 100/100).
               </p>
             </div>
-          </div>
+            <div class="project-thumb">
+              <img src="assets/publications/collide.png" width="720" height="720" loading="lazy" alt="Two bunny-shaped shells colliding in the Taichi solver" />
+            </div>
+          </article>
 
+          <article class="project-item">
+            <div class="project-info">
+              <h3>Breath Of Life</h3>
+              <div class="authors">Feb – Jun 2024</div>
+              <p>
+                Players control this stress-relief game with the rhythm of their breathing.
+                I co-designed the game logic and independently implemented key gameplay mechanics.
+                The game won the Best Innovation Social Value Award at the 4th China Game Innovation Competition.
+              </p>
+            </div>
+          </article>
+
+          <article class="project-item">
+            <div class="project-info">
+              <h3><a href="https://github.com/bbbpimasheep/Simple-RT">Simple-RT</a></h3>
+              <p>
+                I built a C++ path tracer to explore Monte Carlo rendering and different BSDFs while studying
+                <a href="https://www.pbrt.org/"><em>Physically Based Rendering</em> (pbrt)</a>.
+                I also follow research on differentiable rendering.
+              </p>
+            </div>
+            <div class="project-thumb">
+              <img src="assets/publications/cbox_microfacet.png" width="900" height="900" loading="lazy" alt="Cornell box rendered with Simple-RT" />
+            </div>
+          </article>
         </div>
       </section>
-      <p class="meta">Last updated Nov. 2025.
-                  Template from  <a style="font-size: 13px" href="https://jonbarron.info/">Jon Barron.</a></p>
-    </section>
+    </div>
 
     <aside class="right-column">
-      <figure class="profile-image">
-        <img style="width:100%;max-width:120%;object-fit: cover;" src="assets/snowman.jpg" alt="profile photo" />
-      </figure>
-      <p class="contact-links" style="text-align:center">
-        <a href="mailto:lumenxuan126@gmail.com">Email</a> &nbsp;/&nbsp;
-        <a href="data/MingxuanLiu_CV.pdf">CV</a> &nbsp;/&nbsp;
-        <a href="https://github.com/bbbpimasheep">Github</a>
-      </p>
+      <div class="profile">
+        <figure class="profile-image">
+          <img src="assets/snowman.jpg" width="800" height="815" alt="Mingxuan Liu in the snow" />
+        </figure>
+        <div>
+          <div class="location">Tokyo, Japan</div>
+          <nav class="contact-links" aria-label="Contact and CVs">
+            <a href="mailto:lumenxuan126@gmail.com">Email</a>
+            <a href="https://github.com/bbbpimasheep">GitHub</a>
+            <a href="data/MingxuanLiu_CV.pdf" hreflang="en" type="application/pdf">CV (EN)</a>
+            <a href="data/MingxuanLiu_CV_ZH.pdf" lang="zh-Hans" hreflang="zh-Hans" type="application/pdf">中文简历</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="background">
+        <section>
+          <h2>Education</h2>
+          <h3>The University of Tokyo</h3>
+          <p>Master’s in Creative Informatics<br>Graduate School of Information Science and Technology</p>
+          <div class="dates">Oct 2026 – Oct 2028 (expected)</div>
+          <h3>Tsinghua University</h3>
+          <p>Bachelor’s in Software Engineering<br><a href="https://www.thss.tsinghua.edu.cn/">School of Software</a> · GPA 3.7/4.0</p>
+          <div class="dates">Aug 2022 – Jun 2026</div>
+        </section>
+
+        <section>
+          <h2>Honors</h2>
+          <h3>Comprehensive Excellence Scholarship</h3>
+          <p>Tsinghua University<br>Nov 2025</p>
+          <h3>Friends of Tsinghua University – Zulong Scholarship</h3>
+          <p>School of Software, Tsinghua University<br>Oct 2024</p>
+          <h3>Best Innovation Social Value Award</h3>
+          <p>4th China Game Innovation Competition<br>Aug 2024</p>
+        </section>
+      </div>
     </aside>
   </main>
+
+  <footer class="meta">Updated December 2026 · Template by <a href="https://jonbarron.info/">Jon Barron</a></footer>
 </body>
 </html>
